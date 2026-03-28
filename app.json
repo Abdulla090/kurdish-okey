@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Kurdish Okey",
+    "slug": "kurdish-okey",
+    "scheme": "com.totaltech.kurdishokey",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": false,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a2e12"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.totaltech.kurdishokey"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a2e12"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.totaltech.kurdishokey"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "your-eas-project-id-here"
+      }
+    },
+    "owner": "abdullla0900",
+    "plugins": [
+      "expo-font",
+      "expo-web-browser"
+    ]
+  }
+}
