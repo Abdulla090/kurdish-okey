@@ -296,21 +296,21 @@ export default function HomeScreen({ navigation }) {
                             <StatRow
                                 icon={<Trophy color={C.gold} size={isDesktop ? 16 : 13} strokeWidth={2.5} />}
                                 value={userData?.wins || 0}
-                                label={isKurdish ? 'بردنەوە' : 'Wins'}
+                                label={isKurdish ? 'برد' : 'Wins'}
                                 isKurdish={isKurdish}
                                 isDesktop={isDesktop}
                             />
                             <StatRow
                                 icon={<Swords color={C.red} size={isDesktop ? 16 : 13} strokeWidth={2.5} />}
                                 value={userData?.gamesPlayed || 0}
-                                label={isKurdish ? 'یارییەکان' : 'Games'}
+                                label={isKurdish ? 'یاری' : 'Games'}
                                 isKurdish={isKurdish}
                                 isDesktop={isDesktop}
                             />
                             <StatRow
                                 icon={<Flame color={C.gold} size={isDesktop ? 16 : 13} strokeWidth={2.5} />}
                                 value={`${userData?.winRate || 0}%`}
-                                label={isKurdish ? 'ڕێژە' : 'Win Rate'}
+                                label={isKurdish ? 'ڕێژە' : 'Rate'}
                                 isKurdish={isKurdish}
                                 isDesktop={isDesktop}
                             />
@@ -376,9 +376,7 @@ export default function HomeScreen({ navigation }) {
                             </TouchableOpacity>
                         </View>
 
-                        <Text style={[st.tapHint, isKurdish && st.kf, isDesktop && st.tapHintDesktop]}>
-                            {isKurdish ? 'کلیک بکە بۆ دەستپێکردن' : 'Tap to start a match'}
-                        </Text>
+
                     </Animated.View>
 
                     {/* RIGHT COLUMN — Game Modes */}
@@ -393,7 +391,7 @@ export default function HomeScreen({ navigation }) {
                             <ModeCard
                                 icon={<Gamepad2 color="#FFF" size={isDesktop ? 26 : 20} strokeWidth={2.5} />}
                                 title={isKurdish ? 'ئۆفلاین' : 'Offline'}
-                                subtitle={isKurdish ? 'یاری لەگەڵ بۆت' : 'Play vs Bots'}
+                                subtitle={isKurdish ? 'بۆت' : 'vs Bots'}
                                 colors={['#0D9668', '#07784A']}
                                 onPress={handlePlay}
                                 isKurdish={isKurdish}
@@ -403,7 +401,7 @@ export default function HomeScreen({ navigation }) {
                             <ModeCard
                                 icon={<Globe color="#FFF" size={isDesktop ? 26 : 20} strokeWidth={2.5} />}
                                 title={isKurdish ? 'ئۆنلاین' : 'Online'}
-                                subtitle={isKurdish ? 'یاری ئۆنلاین' : 'Play Online'}
+                                subtitle={isKurdish ? 'کەسەکی' : 'Random'}
                                 colors={['#2563EB', '#1D4ED8']}
                                 onPress={() => navigation.navigate('MultiplayerLobby', { mode: 'online' })}
                                 isKurdish={isKurdish}
@@ -413,7 +411,7 @@ export default function HomeScreen({ navigation }) {
                             <ModeCard
                                 icon={<Users color="#FFF" size={isDesktop ? 26 : 20} strokeWidth={2.5} />}
                                 title={isKurdish ? 'ژوور' : 'Room'}
-                                subtitle={isKurdish ? 'یاری لەگەڵ هاوڕێ' : 'Private Room'}
+                                subtitle={isKurdish ? 'هاوڕێ' : 'Friends'}
                                 colors={['#7C3AED', '#6D28D9']}
                                 onPress={() => navigation.navigate('MultiplayerLobby')}
                                 isKurdish={isKurdish}
@@ -423,7 +421,7 @@ export default function HomeScreen({ navigation }) {
                             <ModeCard
                                 icon={<Zap color="#FFF" size={isDesktop ? 26 : 20} strokeWidth={2.5} />}
                                 title={isKurdish ? 'بلیتز' : 'Blitz'}
-                                subtitle={isKurdish ? 'یاری خێرا' : 'Quick Match'}
+                                subtitle={isKurdish ? 'خێرا' : 'Quick'}
                                 colors={['#DC2626', '#B91C1C']}
                                 onPress={handleSoon}
                                 isKurdish={isKurdish}

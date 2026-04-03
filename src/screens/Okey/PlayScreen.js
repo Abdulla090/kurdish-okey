@@ -739,7 +739,7 @@ export default function OkeyPlayScreen({ route, navigation }) {
                 </View>
 
                 {/* TOP BAR */}
-                <View style={[st.topBar, { marginTop: 35 }]}>
+                <View style={st.topBar}>
                     <TouchableOpacity style={st.iconBtn} onPress={() => navigation.goBack()}>
                         <X color="#FFF" size={18} />
                     </TouchableOpacity>
@@ -749,13 +749,13 @@ export default function OkeyPlayScreen({ route, navigation }) {
                             {topP.hasLaidDown && <View style={st.laidDownBadge}><Text style={st.laidDownBadgeText}>✓</Text></View>}
                             {getTeammateIndex(myIdx) === (myIdx + 2) % 4 && <View style={st.teamBadge}><Text style={st.teamBadgeText}>{isKurdish ? 'هاوتیم' : 'Team'}</Text></View>}
                         </View>
-                        {topP.discard?.length > 0 && <MiniTile tile={topP.discard[topP.discard.length - 1]} size={miniSize * 0.9} themeConfig={tileTheme} />}
+                        <View style={{ minHeight: miniSize * 1.3, justifyContent: 'center', alignItems: 'center' }}>
+                            {topP.discard?.length > 0 && <MiniTile tile={topP.discard[topP.discard.length - 1]} size={miniSize * 0.9} themeConfig={tileTheme} />}
+                        </View>
                     </View>
                     <View style={st.pointsChip}>
-                        <Text style={[st.pointsText, isKurdish && st.kf]}>
-                            {isKurdish ? `خاڵ: ${rackPoints}/${threshold}` : `Pts: ${rackPoints}/${threshold}`}
-                        </Text>
-                        {me.hasLaidDown && <Text style={st.laidDownLabel}>{isKurdish ? '✓ دابەزیو' : '✓ Laid'}</Text>}
+                        <Text style={[st.pointsText, isKurdish && st.kf]}>{rackPoints}<Text style={{ color: 'rgba(255,255,255,0.35)', fontWeight: '500' }}>/{threshold}</Text></Text>
+                        {me.hasLaidDown && <View style={[st.laidDownBadge, { marginLeft: 2 }]}><Text style={st.laidDownBadgeText}>✓</Text></View>}
                     </View>
                 </View>
 
@@ -766,7 +766,9 @@ export default function OkeyPlayScreen({ route, navigation }) {
                     <View style={st.sidePlayerCard}>
                         <Text style={[st.botNameSide, isKurdish && st.kf]} numberOfLines={2}>{leftP.name}</Text>
                         {leftP.hasLaidDown && <View style={st.laidDownBadge}><Text style={st.laidDownBadgeText}>✓</Text></View>}
-                        {leftP.discard?.length > 0 && <View style={{ marginTop: 4 }}><MiniTile tile={leftP.discard[leftP.discard.length - 1]} size={miniSize} themeConfig={tileTheme} /></View>}
+                        <View style={{ minHeight: miniSize * 1.45, marginTop: 4, justifyContent: 'center', alignItems: 'center' }}>
+                            {leftP.discard?.length > 0 && <MiniTile tile={leftP.discard[leftP.discard.length - 1]} size={miniSize} themeConfig={tileTheme} />}
+                        </View>
                     </View>
                 </View>
 
@@ -789,7 +791,9 @@ export default function OkeyPlayScreen({ route, navigation }) {
                         <View style={st.sidePlayerCard}>
                             <Text style={[st.botNameSide, isKurdish && st.kf]} numberOfLines={2}>{rightP.name}</Text>
                             {rightP.hasLaidDown && <View style={st.laidDownBadge}><Text style={st.laidDownBadgeText}>✓</Text></View>}
-                            {rightP.discard?.length > 0 && <View style={{ marginTop: 4 }}><MiniTile tile={rightP.discard[rightP.discard.length - 1]} size={miniSize} themeConfig={tileTheme} /></View>}
+                            <View style={{ minHeight: miniSize * 1.45, marginTop: 4, justifyContent: 'center', alignItems: 'center' }}>
+                                {rightP.discard?.length > 0 && <MiniTile tile={rightP.discard[rightP.discard.length - 1]} size={miniSize} themeConfig={tileTheme} />}
+                            </View>
                         </View>
                     </View>
 
@@ -800,59 +804,55 @@ export default function OkeyPlayScreen({ route, navigation }) {
                         enabled={isMyTurn && phase === 'draw' && leftP.discard?.length > 0}
                         onDraw={(gx, gy) => drawFromDiscard(gx, gy)}
                     >
-                        <View ref={leftDiscardRef} style={[st.discardTarget, { minHeight: tileH * 0.7, opacity: phase === 'draw' && isMyTurn && leftP.discard?.length > 0 ? 1 : 0.6 }, isMyTurn && phase === 'draw' && st.drawTargetActive]}>
+                        <View ref={leftDiscardRef} style={[st.discardTarget, { height: tileH * 0.9, opacity: phase === 'draw' && isMyTurn && leftP.discard?.length > 0 ? 1 : 0.6 }, isMyTurn && phase === 'draw' && st.drawTargetActive]}>
                             {leftP.discard?.length > 0 ? (
-                                <View style={st.discardPileRow}>
+                                <View style={[st.discardPileRow, { minHeight: miniSize * 1.6 }]}>
                                     {leftP.discard.map((t, idx) => <View key={idx} style={{ marginLeft: idx > 0 ? -8 : 0, transform: [{ rotate: `${(idx - 1) * -3}deg` }] }}><MiniTile tile={t} size={miniSize * 1.1} themeConfig={tileTheme} /></View>)}
                                 </View>
-                            ) : <Text style={[st.discardZoneLabel, isKurdish && st.kf]}>{isKurdish ? 'بەتاڵە' : 'Empty'}</Text>}
+                            ) : <View style={{ minHeight: miniSize * 1.6, justifyContent: 'center', alignItems: 'center' }}><Text style={[st.discardZoneLabel, isKurdish && st.kf]}>{isKurdish ? 'بەتاڵە' : 'Empty'}</Text></View>}
                         </View>
                     </DraggableDraw>
 
-                    <TouchableOpacity style={[st.discardTarget, { minHeight: tileH * 0.7 }, isMyTurn && phase === 'discard' && selectedSlot !== null && st.discardTargetActive]}
+                    <TouchableOpacity style={[st.discardTarget, { height: tileH * 0.9 }, isMyTurn && phase === 'discard' && selectedSlot !== null && st.discardTargetActive]}
                         onPress={discardSelected} activeOpacity={0.7} disabled={!isMyTurn || phase !== 'discard' || selectedSlot === null}>
                         {me.discard?.length > 0 ? (
-                            <View style={st.discardPileRow}>
+                            <View style={[st.discardPileRow, { minHeight: miniSize * 1.6 }]}>
                                 {me.discard.map((t, idx) => <View key={idx} style={{ marginLeft: idx > 0 ? -8 : 0, transform: [{ rotate: `${(idx - 1) * 3}deg` }] }}><MiniTile tile={t} size={miniSize * 1.1} themeConfig={tileTheme} /></View>)}
                             </View>
-                        ) : <Text style={[st.discardZoneLabel, isKurdish && st.kf]}>{isKurdish ? '▼ فڕێدان ▼' : '▼ Throw ▼'}</Text>}
+                        ) : <View style={{ minHeight: miniSize * 1.6, justifyContent: 'center', alignItems: 'center' }}><ArrowDown color="rgba(255,255,255,0.25)" size={16} /></View>}
                     </TouchableOpacity>
                 </View>
 
-                {/* ACTION BAR — includes دابەزین & کۆنکان */}
+                {/* ACTION BAR */}
                 <View style={st.actionBar}>
                     <TouchableOpacity style={st.sortBtn} onPress={autoSort}>
                         <RotateCcw color="#FFF" size={13} />
-                        <Text style={[st.sortBtnText, isKurdish && st.kf]}>{isKurdish ? 'ڕیز' : 'Sort'}</Text>
                     </TouchableOpacity>
 
                     <View style={st.statusChip}>
                         <View style={[st.statusDot, { backgroundColor: isMyTurn ? '#4ADE80' : '#FBBF24' }]} />
                         <Text style={[st.statusChipText, isKurdish && st.kf]}>
-                            {isDistributing ? (isKurdish ? 'دابەشکردن...' : 'Dealing...')
-                                : !isMyTurn ? (isKurdish ? 'چاوەڕوانبە...' : 'Wait...')
-                                : phase === 'draw' ? (isKurdish ? 'دابگرە' : 'Draw')
-                                : (isKurdish ? 'فڕێبدە' : 'Discard')}
+                            {isDistributing ? '...' : !isMyTurn ? (isKurdish ? 'چاوەڕێ' : 'Wait')
+                                : phase === 'draw' ? (isKurdish ? 'بگرە' : 'Draw')
+                                : (isKurdish ? 'فڕێبدە' : 'Throw')}
                         </Text>
                     </View>
 
-                    {/* دابەزین Button */}
-                    {!me.hasLaidDown && (
-                        <TouchableOpacity style={[st.layDownBtn, rackPoints >= threshold && isMyTurn && phase === 'discard' && st.layDownBtnActive]} onPress={tryLayDown}>
-                            <ArrowDown color="#FFF" size={13} />
-                            <Text style={[st.actionBtnText, isKurdish && st.kf]}>{isKurdish ? 'دابەزین' : 'Lay'}</Text>
-                        </TouchableOpacity>
-                    )}
+                    <TouchableOpacity
+                        style={[st.layDownBtn, rackPoints >= threshold && isMyTurn && phase === 'discard' && !me.hasLaidDown && st.layDownBtnActive,
+                            me.hasLaidDown && { opacity: 0, pointerEvents: 'none' }]}
+                        onPress={tryLayDown} disabled={me.hasLaidDown}>
+                        <ArrowDown color="#FFF" size={13} />
+                        <Text style={[st.actionBtnText, isKurdish && st.kf]}>{isKurdish ? 'دابەزین' : 'Lay'}</Text>
+                    </TouchableOpacity>
 
-                    {/* کۆنکان Button */}
                     <TouchableOpacity style={[st.konkanBtn, isMyTurn && phase === 'discard' && st.konkanBtnActive]} onPress={tryKonkan}>
                         <Star color="#FFF" size={13} />
-                        <Text style={[st.actionBtnText, isKurdish && st.kf]}>{isKurdish ? 'کۆنکان' : 'Konkan'}</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity style={[st.winBtn, isMyTurn && phase === 'discard' && selectedSlot !== null && st.winBtnActive]} onPress={tryWin}>
                         <Trophy color="#FFF" size={13} />
-                        <Text style={[st.actionBtnText, isKurdish && st.kf]}>{isKurdish ? 'تەواو' : 'Okey!'}</Text>
+                        <Text style={[st.actionBtnText, isKurdish && st.kf]}>{isKurdish ? 'بردن' : 'Win'}</Text>
                     </TouchableOpacity>
                 </View>
 
@@ -915,7 +915,7 @@ const st = StyleSheet.create({
     edgeRackTop: { top: -10, alignSelf: 'center', width: 250, height: 35, borderRadius: 15, borderWidth: 3, borderBottomColor: '#2E1908', borderTopWidth: 0, zIndex: 1 },
     edgeRackLeft: { left: -10, top: 0, bottom: 0, marginVertical: 'auto', width: 35, height: '40%', alignSelf: 'center', borderRadius: 15, borderWidth: 3, borderRightColor: '#2E1908', borderLeftWidth: 0, zIndex: 1 },
     edgeRackRight: { right: -10, top: 0, bottom: 0, marginVertical: 'auto', width: 35, height: '40%', alignSelf: 'center', borderRadius: 15, borderWidth: 3, borderLeftColor: '#7A5530', borderRightWidth: 0, zIndex: 1 },
-    topBar: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: 12, paddingTop: Platform.OS === 'ios' ? 6 : 4, paddingBottom: 2, zIndex: 10 },
+    topBar: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: 12, paddingTop: 8, paddingBottom: 2, zIndex: 10 },
     iconBtn: { width: 32, height: 32, borderRadius: 8, backgroundColor: 'rgba(0,0,0,0.35)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', justifyContent: 'center', alignItems: 'center' },
     topBotArea: { alignItems: 'center', gap: 4 },
     botNameRow: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(0,0,0,0.4)', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },

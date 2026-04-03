@@ -36,6 +36,8 @@ export default function App() {
       try {
         NavigationBar.setPositionAsync('absolute').catch(() => {});
         NavigationBar.setBackgroundColorAsync('transparent').catch(() => {});
+        NavigationBar.setVisibilityAsync('hidden').catch(() => {});
+        NavigationBar.setBehaviorAsync('overlay-swipe').catch(() => {});
       } catch (e) {}
     }
   }, []);
@@ -63,7 +65,7 @@ export default function App() {
         <ThemeProvider>
           <SafeAreaProvider>
             <GestureHandlerRootView style={styles.container}>
-              <StatusBar style="light" />
+              <StatusBar hidden />
               <AppNavigator />
             </GestureHandlerRootView>
           </SafeAreaProvider>

@@ -28,15 +28,15 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "extra": {
-      "eas": {
-        "projectId": "your-eas-project-id-here"
-      }
-    },
     "owner": "abdullla0900",
     "plugins": [
       "expo-font",
       "expo-web-browser"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e1711b79-6c61-46dc-9a1a-2989c2e081b1"
+      }
+    }
   }
 }
